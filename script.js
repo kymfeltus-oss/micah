@@ -4,7 +4,7 @@
 (() => {
   'use strict';
 
-  /** @typedef {'home'|'approach'|'meet-micah'|'conditions'|'self-check'|'how-it-works'|'contact'} RouteId */
+  /** @typedef {'home'|'approach'|'meet-micah'|'conditions'|'self-check'|'how-it-works'|'insurance'|'care-journey'|'contact'} RouteId */
   /** @typedef {{id: RouteId, title: string}} RouteDefinition */
   /** @typedef {{route: RouteId, menuOpen: boolean, viewController: AbortController|null, locationKey: string, announcementFrame: number|null}} NavigationState */
   /** @typedef {{menu: HTMLElement|null, toggles: HTMLButtonElement[], sections: HTMLElement[]}} NavigationElements */
@@ -29,13 +29,23 @@
     { id: 'conditions', title: 'Treatment' },
     { id: 'self-check', title: 'Self Check' },
     { id: 'how-it-works', title: 'How It Works' },
+    { id: 'insurance', title: 'Insurance & Telehealth Coverage' },
+    { id: 'care-journey', title: 'What Care Can Look Like' },
     { id: 'contact', title: 'Contact' },
   ]);
+
+  /** @type {Readonly<Partial<Record<RouteId, RouteId>>>} */
+  const ROUTE_PARENT_SECTION = Object.freeze({
+    insurance: 'how-it-works',
+    'care-journey': 'how-it-works',
+  });
 
   /** Keep secondary pages highlighted within their nearest primary mobile section. @type {Partial<Record<RouteId, RouteId>>} */
   const MOBILE_NAV_SECTION = Object.freeze({
     conditions: 'self-check',
     'how-it-works': 'approach',
+    insurance: 'approach',
+    'care-journey': 'approach',
   });
 
   /** @type {Readonly<Record<IconName, readonly SvgShape[]>>} */
@@ -245,8 +255,10 @@
     elements.sections.forEach((section) => {
       section.hidden = section.id !== state.route;
     });
+    const parentRoute = ROUTE_PARENT_SECTION[state.route];
     /** @type {HTMLAnchorElement[]} */ (queryAll('nav a[href^="#"]')).forEach((link) => {
       if (link.hash === `#${state.route}`) link.setAttribute('aria-current', 'page');
+      else if (parentRoute && link.hash === `#${parentRoute}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
     const mobileSection = MOBILE_NAV_SECTION[state.route] || state.route;
@@ -536,7 +548,7 @@
       bindExclusiveDetails(query('#care-steps'), 'details', signal);
     } else if (routeId === 'approach') {
       bindExclusiveDetails(query('#approach.approved-approach'), '.oa-card', signal);
-    } else if (routeId === 'how-it-works') {
+    } else if (routeId === 'care-journey') {
       initializeCareJourney(signal, state.careJourney);
     } else if (routeId === 'contact') {
       bindExclusiveDetails(query('#contact'), '.ct-faqs details', signal);
@@ -544,7 +556,7 @@
     }
   }
 
-  // How It Works interaction
+  // Care journey interaction
   /** @param {HTMLElement} root @returns {CareJourneyElements} */
   function getCareJourneyElements(root) {
     return {
@@ -603,7 +615,7 @@
 
   /** @param {AbortSignal} signal @param {CareJourneyState} state */
   function initializeCareJourney(signal, state) {
-    const root = /** @type {HTMLElement|null} */ (query('#how-it-works'));
+    const root = /** @type {HTMLElement|null} */ (query('#care-journey'));
     if (!root) return;
     const elements = getCareJourneyElements(root);
     if (!state.initialized || (state.activeCard && !elements.cards.includes(state.activeCard))) {

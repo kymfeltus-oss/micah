@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "mr-gen-c-psychiatry",
   "version": "0.1.0",
-  "identifier": "com.tauri.dev",
+  "identifier": "com.mrgencpsychiatry.app",
   "build": {
     "frontendDist": "../www",
     "devUrl": "http://127.0.0.1:4175",
