@@ -1677,15 +1677,13 @@ body:has(#home:not([hidden])) footer {
 }
 #home.approved-home .home-scene {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 58%;
+  inset: 0;
+  width: 100%;
   z-index: 1;
-  background-image: linear-gradient(90deg,#061f4b 0%,rgba(6,31,75,.96) 15%,rgba(6,31,75,.6) 34%,rgba(6,31,75,0) 56%),url("./assets/embedded-5f67bfbe80da.webp");
-  background-position: left top,center center;
-  background-size: cover,cover;
-  background-repeat: no-repeat,no-repeat
+  background-image: url("./assets/1home-hero-dallas.webp");
+  background-position: right center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 #home.approved-home .hero {
   --wave-fill: #f5fbf8;
@@ -2149,17 +2147,14 @@ body:has(#home:not([hidden])) footer {
 
 }
 #home.approved-home .home-scene {
-    position: absolute;
-    top: auto;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: 64%;
-    background-image: linear-gradient(180deg,#061f4b 0%,rgba(6,31,75,.96) 9%,rgba(6,35,77,.82) 25%,rgba(6,39,79,.56) 44%,rgba(6,42,79,.24) 68%,rgba(6,42,79,0) 100%),url("./assets/embedded-5f67bfbe80da.webp");
-    background-position: top,center bottom;
-    background-size: cover,cover
-
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  z-index: 1;
+  background-image: url("./assets/1home-hero-dallas.webp");
+  background-position: right center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 #meet-micah .mc-copy {
     z-index: 3;
@@ -4413,16 +4408,7 @@ body:is([data-route="approach"], [data-route="meet-micah"], [data-route="conditi
 }
 
 @media (max-width: 999.98px) {
-  #meet-micah .mc-hero::before {
-    content: "";
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    clip-path: inset(12% 0 15%);
-    background: linear-gradient(90deg, rgba(6, 26, 64, 0.94) 0%, rgba(8, 34, 82, 0.86) 48%, rgba(8, 34, 82, 0.28) 56%, rgba(8, 34, 82, 0) 64%);
-    pointer-events: none;
-  }
+  
 
   #meet-micah .mc-hero-copy {
     position: absolute;
@@ -5035,4 +5021,323 @@ body:is([data-route="approach"], [data-route="meet-micah"], [data-route="conditi
   #care-journey .cw-journey-main {
     padding-top: 1.25rem;
   }
+}
+
+/* Global Footer Polish */
+.footer {
+  border-top: 3px solid transparent;
+  border-image: var(--brand) 1;
+}
+.footer .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+.footer .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  color: #e6f2ff;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background-color 0.18s, color 0.18s;
+}
+.footer .footer-links a:hover,
+.footer .footer-links a:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  color: #9ce030;
+}
+
+
+
+/* Clean Full-Bleed Home Hero Image + Left-Aligned Text (Clear of Flowers) */
+#home.approved-home .home-scene {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1 !important;
+  background-image: linear-gradient(90deg, rgba(4, 22, 52, 0.72) 0%, rgba(4, 22, 52, 0.50) 34%, rgba(4, 22, 52, 0.12) 52%, rgba(4, 22, 52, 0) 68%), url("./assets/home-hero-dallas.webp") !important;
+  background-position: right center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+@media (min-width: 1000px) {
+  #home.approved-home .hero-copy,
+  #home.approved-home .home-copy,
+  #home.approved-home .approved-home-copy,
+  #home.approved-home .home-hero-content {
+    margin-left: 4.5% !important;
+    margin-right: auto !important;
+    max-width: 430px !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+  #home.approved-home .eyebrow,
+  #home.approved-home .home-eyebrow {
+    justify-content: flex-start !important;
+  }
+  #home.approved-home .hero-actions,
+  #home.approved-home .home-actions,
+  #home.approved-home .cta-stack {
+    align-items: flex-start !important;
+    width: 100% !important;
+    max-width: 340px !important;
+  }
+}
+
+
+
+
+/* Mobile Home Hero Zoomed Skyline/Flowers + Compact Buttons (<= 999.98px) */
+@media (max-width: 999.98px) {
+  #home.approved-home .home-scene {
+    background-color: #061c44 !important;
+    background-image: linear-gradient(180deg, rgba(4, 22, 52, 0.80) 0%, rgba(4, 22, 52, 0.50) 38%, rgba(4, 22, 52, 0.08) 62%, rgba(4, 22, 52, 0) 85%), url("./assets/home-hero-mobile.png") !important;
+    background-position: 86% 24% !important;
+    background-size: 148% auto !important;
+    background-repeat: no-repeat !important;
+  }
+
+  /* Compact, sleek CTA buttons tucked right under subtext instead of giant bars */
+  #home.approved-home .hero-actions,
+  #home.approved-home .home-actions,
+  #home.approved-home .cta-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-top: 14px !important;
+    margin-inline: auto !important;
+    width: auto !important;
+    max-width: 250px !important;
+  }
+
+  #home.approved-home .hero-actions a,
+  #home.approved-home .home-actions a,
+  #home.approved-home .cta-stack a,
+  #home.approved-home .btn {
+    width: 100% !important;
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 0 18px !important;
+    font-size: 14px !important;
+    border-radius: 999px !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+}
+/* Direct Fix for Mobile Home CTA Buttons (<= 999.98px) */
+@media (max-width: 999.98px) {
+  #home.approved-home :is(div, nav):has(> a[href="#self-check"]) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+    margin-bottom: 0 !important;
+    width: 100% !important;
+  }
+
+  #home.approved-home a[href="#self-check"],
+  #home.approved-home a[href="#approach"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 215px !important;
+    max-width: 235px !important;
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 0 18px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    border-radius: 999px !important;
+    gap: 8px !important;
+  }
+
+  #home.approved-home a[href="#self-check"] svg,
+  #home.approved-home a[href="#approach"] svg {
+    width: 15px !important;
+    height: 15px !important;
+    margin: 0 !important;
+  }
+}
+
+
+
+/* Mobile Home Hero: Skyline Framing, Airy Top Spacing & Sleek 40px Buttons */
+@media (max-width: 768px) {
+  #home.approved-home .home-scene {
+    background-color: #0a1628 !important;
+    background-image: linear-gradient(to bottom, rgba(10, 22, 40, 0.82) 0%, rgba(10, 22, 40, 0.45) 55%, rgba(10, 22, 40, 0.1) 100%), url("./assets/home-hero-mobile.png") !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+  }
+
+  /* 2. Add Top Breathing Room & Clean Vertical Spacing */
+  #home.approved-home :is(.hero-copy, .home-copy, .approved-home-copy, .home-hero-content, .hero-inner) {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    padding: 58px 24px 24px 24px !important;
+    gap: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 4. Balanced Mobile Typography */
+  #home.approved-home :is(.eyebrow, .home-eyebrow) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.16em !important;
+    white-space: nowrap !important;
+    margin: 0 0 14px 0 !important;
+    gap: 10px !important;
+  }
+
+  #home.approved-home :is(.eyebrow, .home-eyebrow)::before,
+  #home.approved-home :is(.eyebrow, .home-eyebrow)::after {
+    width: 22px !important;
+    flex-shrink: 0 !important;
+  }
+
+  #home.approved-home h1 {
+    text-align: left !important;
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    margin: 0 0 14px 0 !important;
+    text-shadow: 0 2px 10px rgba(10, 22, 40, 0.65) !important;
+  }
+
+  #home.approved-home h1 :is(span, em, strong) {
+    color: #9ce030 !important;
+  }
+
+  #home.approved-home p {
+    text-align: left !important;
+    font-size: 14.5px !important;
+    line-height: 1.55 !important;
+    max-width: 310px !important;
+    margin: 0 0 22px 0 !important;
+    text-shadow: 0 1px 8px rgba(10, 22, 40, 0.72) !important;
+  }
+
+  /* 3. Sleek, Compact Stacked CTA Buttons */
+  #home.approved-home :is(div, nav):has(> a[href="#self-check"]) {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  #home.approved-home a[href="#self-check"],
+  #home.approved-home a[href="#approach"] {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 240px !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 0 18px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    border-radius: 9999px !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+
+  #home.approved-home a[href="#self-check"] {
+    background: #9ce030 !important;
+    color: #05224c !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(156, 224, 48, 0.30) !important;
+  }
+
+  #home.approved-home a[href="#approach"] {
+    background: rgba(5, 34, 76, 0.72) !important;
+    color: #ffffff !important;
+    border: 1.5px solid rgba(156, 224, 48, 0.55) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+  }
+
+  #home.approved-home a[href="#self-check"] svg,
+  #home.approved-home a[href="#approach"] svg {
+    width: 14px !important;
+    height: 14px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+}
+/* Solid Blue-to-Lime Gradient Fill for Home Bottom Wave */
+#home.approved-home .site-wave {
+  background: transparent !important;
+}
+#home.approved-home .site-wave svg path:first-of-type {
+  fill: url(#homeWaveBrandFill) !important;
+}
+#home.approved-home .site-wave svg {
+  background: linear-gradient(90deg, #05224c 0%, #0b69a3 48%, #7ac928 82%, #9ce030 100%) !important;
+  border-radius: 0 !important;
+}
+
+/* Close Subpixel Gap Under Home Bottom Wave */
+#home.approved-home .site-wave {
+  display: block !important;
+  margin: 0 0 -1px 0 !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+  border: none !important;
+}
+#home.approved-home .site-wave svg {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+#home.approved-home .site-wave + * {
+  margin-top: 0 !important;
+  border-top: none !important;
+}
+
+/* Close Subpixel Gap Under Home Bottom Wave */
+#home.approved-home .site-wave {
+  display: block !important;
+  margin: 0 0 -1px 0 !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+  border: none !important;
+}
+#home.approved-home .site-wave svg {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+#home.approved-home .site-wave + * {
+  margin-top: 0 !important;
+  border-top: none !important;
 }
