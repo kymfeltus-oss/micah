@@ -825,6 +825,7 @@ body:is([data-route="approach"],[data-route="meet-micah"]) #site-pages > section
   line-height: 0;
 }
 #how-it-works .cw-hero-banner-img {
+  object-position: center top;
   width: 100%;
   height: auto;
   aspect-ratio: 1920 / 450;
@@ -4386,6 +4387,7 @@ body:is([data-route="approach"], [data-route="meet-micah"], [data-route="conditi
   }
 
   #how-it-works .cw-hero-banner-img {
+  object-position: center top;
     aspect-ratio: 1 / 1;
     object-fit: contain;
   }
