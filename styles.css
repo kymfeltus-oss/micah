@@ -2765,7 +2765,7 @@ body:has(#home:not([hidden])) footer {
 #contact .ct2-hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg,rgba(2,23,52,.94) 0%,rgba(3,35,72,.89) 28%,rgba(5,45,81,.37) 60%,rgba(1,18,36,.07) 100%);
+  background: linear-gradient(90deg,rgba(2,23,52,.72) 0%,rgba(3,35,72,.62) 28%,rgba(5,45,81,.28) 60%,rgba(1,18,36,.04) 100%);
   z-index: -1;
   pointer-events: none
 }
@@ -3227,7 +3227,7 @@ body:has(#home:not([hidden])) footer {
 
 }
 #contact .ct2-hero-shade {
-    background: linear-gradient(90deg,rgba(3,26,58,.97),rgba(4,28,57,.87) 50%,rgba(3,28,51,.28) 100%)
+    background: linear-gradient(90deg,rgba(3,26,58,.78),rgba(4,28,57,.58) 50%,rgba(3,28,51,.16) 100%)
 
 }
 #contact .ct2-hero-content {
