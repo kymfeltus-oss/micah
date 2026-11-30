@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www');['index.html','styles.css','script.js','manifest.webmanifest','icon-192x192.png','icon-512x512.png','apple-touch-icon.png','assets','embeds'].forEach(f=>{if(fs.existsSync(f))fs.cpSync(f,'www/'+f,{recursive:true})})\"",
+    "build": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www');['index.html','styles.css','tokens.css','script.js','manifest.webmanifest','robots.txt','sitemap.xml','icon-192x192.png','icon-512x512.png','apple-touch-icon.png','assets','embeds'].forEach(f=>{if(fs.existsSync(f))fs.cpSync(f,'www/'+f,{recursive:true})})\"",
     "dev": "python -m http.server 4175"
   },
   "devDependencies": {

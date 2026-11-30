@@ -5,35 +5,10 @@
   --forest: #09491c;
   --green: #1a8507;
   --lime: #aed32a;
-  --font-heading: "Plus Jakarta Sans",sans-serif;
-  --font-body: "Inter",sans-serif;
   --brand: linear-gradient(110deg,var(--blue),var(--cyan) 35%,#00854b 68%,var(--lime));
   font-family: var(--font-body);
   color: var(--navy);
-  background: #f5fbf8;
-  --space-4: 0.25rem;
-  --space-5: 0.3125rem;
-  --space-6: 0.375rem;
-  --space-7: 0.4375rem;
-  --space-8: 0.5rem;
-  --space-9: 0.5625rem;
-  --space-10: 0.625rem;
-  --space-11: 0.6875rem;
-  --space-12: 0.75rem;
-  --space-13: 0.8125rem;
-  --space-14: 0.875rem;
-  --space-15: 0.9375rem;
-  --space-16: 1rem;
-  --space-17: 1.0625rem;
-  --space-18: 1.125rem;
-  --space-20: 1.25rem;
-  --space-22: 1.375rem;
-  --space-23: 1.4375rem;
-  --space-24: 1.5rem;
-  --space-26: 1.625rem;
-  --space-27: 1.6875rem;
-  --space-28: 1.75rem;
-  --space-35: 2.1875rem;
+  background-color: var(--color-page-bg);
   --color-white: #fff;
   --color-black: #000;
   --color-contact-navy: #071b50;
@@ -238,9 +213,6 @@ header img.logo {
   width: clamp(30px,12vw,110px);
   height: 2px;
   background: var(--green)
-}
-h1,h2,h3,h4 {
-  font-family: var(--font-heading);
 }
 h2,h3 {
   line-height: 1.08
@@ -828,7 +800,7 @@ body:is([data-route="approach"],[data-route="meet-micah"]) #site-pages > section
   object-position: center top;
   width: 100%;
   height: auto;
-  aspect-ratio: 1920 / 450;
+  aspect-ratio: var(--banner-ratio);
   object-fit: cover;
   display: block;
 }
@@ -1545,9 +1517,6 @@ body:is([data-route="approach"],[data-route="meet-micah"]) #site-pages > section
 
 }
 }
-body:has(#home:not([hidden])) footer {
-  display: none
-}
 #home.approved-home {
   background: #f5fbf8
 }
@@ -1680,7 +1649,7 @@ body:has(#home:not([hidden])) footer {
   inset: 0;
   width: 100%;
   z-index: 1;
-  background-image: url("./assets/1home-hero-dallas.webp");
+  background-image: url("./assets/home-hero-dallas.webp");
   background-position: right center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -1694,7 +1663,7 @@ body:has(#home:not([hidden])) footer {
   isolation: isolate;
   width: 100%;
   max-width: none;
-  aspect-ratio: 1920 / 450;
+  aspect-ratio: var(--banner-ratio);
   margin: 0;
   padding: 0;
   background: transparent;
@@ -1704,8 +1673,8 @@ body:has(#home:not([hidden])) footer {
 #meet-micah .mc-hero-banner-img {
   width: 100%;
   height: 100%;
-  aspect-ratio: 1920 / 450;
-  object-fit: cover;
+  aspect-ratio: var(--banner-ratio);
+  object-fit: contain;
   display: block;
   background-color: #fff;
 }
@@ -2043,6 +2012,7 @@ body:has(#home:not([hidden])) footer {
   align-items: center;
   justify-content: center;
   gap: var(--space-10);
+  flex: 0 0 auto;
   min-height: 48px;
   border-radius: 999px;
   padding: var(--space-8) var(--space-22);
@@ -2051,6 +2021,7 @@ body:has(#home:not([hidden])) footer {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: clamp(16px,1.3vw,22px);
+  white-space: nowrap;
   color: #091f50
 }
 #home.approved-home .cta,
@@ -2151,7 +2122,7 @@ body:has(#home:not([hidden])) footer {
   inset: 0;
   width: 100%;
   z-index: 1;
-  background-image: url("./assets/1home-hero-dallas.webp");
+  background-image: url("./assets/home-hero-dallas.webp");
   background-position: right center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -2335,6 +2306,16 @@ body:has(#home:not([hidden])) footer {
 @media (max-width:390px) {
 #meet-micah .mc-copy h1 {
     font-size: 28px
+
+}
+#meet-micah .mc-banner {
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-block: var(--space-12);
+
+}
+#meet-micah .mc-banner strong {
+    text-align: center;
 
 }
 #home.approved-home .hero {
@@ -2734,7 +2715,7 @@ body:has(#home:not([hidden])) footer {
 #contact.ct2-contact {
   --ct2-navy: #061d46;
   font-family: var(--font-body);
-  background: linear-gradient(180deg,#e4f7ff 0%,#f6fdfe 64%,#e9faff 100%);
+  background: var(--color-page-bg);
   color: var(--ct2-navy);
   overflow: clip;
   min-height: 90vh;
@@ -3588,9 +3569,6 @@ header .header-actions .iconbtn:not(.book):not(.menu-toggle) {
   text-underline-offset: .16em;
 }
 @media (max-width: 767.98px) {
-  .site-wave {
-    height: 30px;
-  }
 #meet-micah .mc-copy {
     min-height: 0;
     padding-bottom: 3.625rem;
@@ -4099,10 +4077,6 @@ blockquote,
     padding-block: 0;
   }
 
-  #how-it-works .cw-intro {
-    max-width: 540px;
-  }
-
   #meet-micah .mc-copy {
     width: 36%;
     max-width: 410px;
@@ -4222,10 +4196,6 @@ blockquote,
     line-height: 1.45;
   }
 
-  #contact .ct2-hero-content {
-    padding-block: 0;
-  }
-
   #contact .ct2-flourish {
     border-top-color: #9ce030;
   }
@@ -4315,7 +4285,7 @@ blockquote,
 #approach .oa-hero-banner-img {
   width: 100%;
   height: auto;
-  aspect-ratio: 3383 / 768;
+  aspect-ratio: var(--banner-ratio);
   object-fit: contain;
   display: block;
   background-color: #fff;
@@ -4333,12 +4303,12 @@ body:is([data-route="approach"], [data-route="meet-micah"], [data-route="conditi
 
 @media (max-width: 999.98px) {
   #meet-micah .mc-hero {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: var(--banner-ratio);
   }
 
   #meet-micah .mc-hero-banner-img {
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
+    aspect-ratio: var(--banner-ratio);
+    object-fit: contain;
     background-color: transparent;
   }
 
@@ -4376,14 +4346,14 @@ body:is([data-route="approach"], [data-route="meet-micah"], [data-route="conditi
   }
 
   #approach .oa-hero-banner-img {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: var(--banner-ratio);
     object-fit: contain;
     background-color: transparent;
   }
 
   #how-it-works .cw-hero-banner-img {
   object-position: center top;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: var(--banner-ratio);
     object-fit: contain;
   }
 }
@@ -4407,30 +4377,14 @@ body:is([data-route="approach"], [data-route="meet-micah"], [data-route="conditi
   }
 }
 
-@media (max-width: 999.98px) {
-  
-
-  #meet-micah .mc-hero-copy {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-}
-
 @media (min-width: 1000px) {
   #meet-micah .mc-hero {
-    aspect-ratio: 2144 / 496;
+    aspect-ratio: var(--banner-ratio);
   }
 
   #meet-micah .mc-hero-banner-img {
-    aspect-ratio: 2144 / 496;
-    object-fit: cover;
+    aspect-ratio: var(--banner-ratio);
+    object-fit: contain;
     object-position: center center;
   }
 
@@ -5056,7 +5010,7 @@ body:is([data-route="approach"], [data-route="meet-micah"], [data-route="conditi
 
 
 
-/* Clean Full-Bleed Home Hero Image + Left-Aligned Text (Clear of Flowers) */
+/* Active Home hero overrides preserve the current presentation. */
 #home.approved-home .home-scene {
   position: absolute !important;
   inset: 0 !important;
@@ -5096,89 +5050,11 @@ body:is([data-route="approach"], [data-route="meet-micah"], [data-route="conditi
 
 
 
-/* Mobile Home Hero Zoomed Skyline/Flowers + Compact Buttons (<= 999.98px) */
-@media (max-width: 999.98px) {
-  #home.approved-home .home-scene {
-    background-color: #061c44 !important;
-    background-image: linear-gradient(180deg, rgba(4, 22, 52, 0.80) 0%, rgba(4, 22, 52, 0.50) 38%, rgba(4, 22, 52, 0.08) 62%, rgba(4, 22, 52, 0) 85%), url("./assets/home-hero-mobile-v2.png") !important;
-    background-position: 86% 24% !important;
-    background-size: 148% auto !important;
-    background-repeat: no-repeat !important;
-  }
-
-  /* Compact, sleek CTA buttons tucked right under subtext instead of giant bars */
-  #home.approved-home .hero-actions,
-  #home.approved-home .home-actions,
-  #home.approved-home .cta-stack {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 10px !important;
-    margin-top: 14px !important;
-    margin-inline: auto !important;
-    width: auto !important;
-    max-width: 250px !important;
-  }
-
-  #home.approved-home .hero-actions a,
-  #home.approved-home .home-actions a,
-  #home.approved-home .cta-stack a,
-  #home.approved-home .btn {
-    width: 100% !important;
-    min-height: 42px !important;
-    height: 42px !important;
-    padding: 0 18px !important;
-    font-size: 14px !important;
-    border-radius: 999px !important;
-    justify-content: center !important;
-    gap: 8px !important;
-  }
-}
-/* Direct Fix for Mobile Home CTA Buttons (<= 999.98px) */
-@media (max-width: 999.98px) {
-  #home.approved-home :is(div, nav):has(> a[href="#self-check"]) {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 8px !important;
-    margin-top: 12px !important;
-    margin-bottom: 0 !important;
-    width: 100% !important;
-  }
-
-  #home.approved-home a[href="#self-check"],
-  #home.approved-home a[href="#approach"] {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: auto !important;
-    min-width: 215px !important;
-    max-width: 235px !important;
-    min-height: 38px !important;
-    height: 38px !important;
-    padding: 0 18px !important;
-    font-size: 13.5px !important;
-    font-weight: 600 !important;
-    border-radius: 999px !important;
-    gap: 8px !important;
-  }
-
-  #home.approved-home a[href="#self-check"] svg,
-  #home.approved-home a[href="#approach"] svg {
-    width: 15px !important;
-    height: 15px !important;
-    margin: 0 !important;
-  }
-}
-
-
-
-
 /* Mobile Home Hero: Centered 9:16 Scene, Airy Top Spacing & Sleek 40px Buttons (<= 999.98px) */
 @media (max-width: 999.98px) {
   #home.approved-home .home-scene {
     background-color: #0a1628 !important;
-    background-image: linear-gradient(to bottom, rgba(10, 22, 40, 0.80) 0%, rgba(10, 22, 40, 0.42) 50%, rgba(10, 22, 40, 0.08) 100%), url("./assets/home-hero-mobile-v2.png") !important;
+    background-image: linear-gradient(to bottom, rgba(10, 22, 40, 0.80) 0%, rgba(10, 22, 40, 0.42) 50%, rgba(10, 22, 40, 0.08) 100%), url("./assets/home-hero-mobile-v2.webp") !important;
     background-position: center center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
@@ -5208,7 +5084,7 @@ body:is([data-route="approach"], [data-route="meet-micah"], [data-route="conditi
     text-transform: uppercase !important;
     letter-spacing: 0.16em !important;
     white-space: nowrap !important;
-    margin: 0 0 14px 0 !important;
+    margin: 0 0 1rem;
     gap: 10px !important;
   }
 
@@ -5220,9 +5096,9 @@ body:is([data-route="approach"], [data-route="meet-micah"], [data-route="conditi
 
   #home.approved-home h1 {
     text-align: left !important;
-    font-size: 28px !important;
-    line-height: 1.2 !important;
-    margin: 0 0 14px 0 !important;
+    font-size: var(--font-h1);
+    line-height: var(--line-heading);
+    margin: 0 0 1rem;
     text-shadow: 0 2px 10px rgba(10, 22, 40, 0.65) !important;
   }
 
@@ -5232,8 +5108,8 @@ body:is([data-route="approach"], [data-route="meet-micah"], [data-route="conditi
 
   #home.approved-home p {
     text-align: left !important;
-    font-size: 14.5px !important;
-    line-height: 1.55 !important;
+    font-size: var(--font-body-base);
+    line-height: var(--line-body);
     max-width: 310px !important;
     margin: 0 0 22px 0 !important;
     text-shadow: 0 1px 8px rgba(10, 22, 40, 0.72) !important;
@@ -5291,4 +5167,386 @@ body:is([data-route="approach"], [data-route="meet-micah"], [data-route="conditi
     margin: 0 !important;
     flex-shrink: 0 !important;
   }
+}
+body {
+  font-size: var(--font-body-base);
+  line-height: var(--line-body);
+}
+
+#site-pages h1 {
+  font-family: var(--font-heading);
+  font-size: var(--font-h1);
+  font-weight: 700;
+  line-height: var(--line-heading);
+  letter-spacing: -0.035em;
+}
+
+#site-pages h2 {
+  font-family: var(--font-heading);
+  font-size: var(--font-h2);
+  font-weight: 700;
+  line-height: var(--line-heading);
+  letter-spacing: -0.025em;
+}
+
+#site-pages h3 {
+  font-family: var(--font-heading);
+  font-size: var(--font-h3);
+  font-weight: 700;
+  line-height: var(--line-heading);
+  letter-spacing: -0.02em;
+}
+
+#site-pages p,
+#site-pages li,
+#site-pages summary {
+  font-size: inherit;
+  line-height: var(--line-body);
+}
+
+#home.approved-home .home-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background-image:
+    linear-gradient(90deg, rgba(4, 22, 52, 0.72) 0%, rgba(4, 22, 52, 0.50) 34%, rgba(4, 22, 52, 0.12) 52%, transparent 68%),
+    url("./assets/home-hero-dallas.webp");
+  background-position: right center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+#home.approved-home .hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+#home.approved-home .hero-actions,
+#home.approved-home .actions,
+#home.approved-home :is(div, nav):has(> a[href="#self-check"]) {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+#home.approved-home .hero-actions a,
+#home.approved-home .actions a,
+#home.approved-home a[href="#self-check"],
+#home.approved-home a[href="#approach"] {
+  min-height: 44px;
+  font-size: 1rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+#site-pages picture,
+#site-pages img,
+#site-pages svg,
+#site-pages iframe {
+  max-width: 100%;
+}
+
+#approach .oa-hero,
+#meet-micah .mc-hero,
+#how-it-works .cw-hero {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: var(--banner-ratio);
+  overflow: hidden;
+}
+
+#approach .oa-hero-banner-picture,
+#meet-micah .mc-hero-banner-picture,
+#how-it-works .cw-hero-banner-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+}
+
+#approach .oa-hero-banner-img,
+#how-it-works .cw-hero-banner-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: var(--banner-ratio);
+  object-fit: cover;
+  object-position: center;
+}
+
+#meet-micah .mc-hero-banner-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: var(--banner-ratio);
+  object-fit: contain;
+  object-position: center;
+}
+
+#approach .oa-hero-banner-img {
+  background-color: #fff;
+}
+
+#home.approved-home h1 {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+@media (min-width: 1000px) {
+  #home.approved-home .hero-copy {
+    margin-left: 4.5%;
+    margin-right: auto;
+    max-width: 430px;
+    text-align: left;
+  }
+
+  #home.approved-home .eyebrow {
+    justify-content: flex-start;
+  }
+
+  #home.approved-home .hero-actions,
+  #home.approved-home .actions {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 999.98px) {
+  #approach .oa-hero,
+  #meet-micah .mc-hero,
+  #how-it-works .cw-hero {
+    aspect-ratio: var(--banner-ratio);
+  }
+
+  #approach .oa-hero-banner-img,
+  #meet-micah .mc-hero-banner-img,
+  #how-it-works .cw-hero-banner-img {
+    aspect-ratio: var(--banner-ratio);
+  }
+
+  #home.approved-home .home-scene {
+    background-image:
+      linear-gradient(180deg, rgba(10, 22, 40, 0.80) 0%, rgba(10, 22, 40, 0.42) 50%, rgba(10, 22, 40, 0.08) 100%),
+      url("./assets/home-hero-mobile-v2.webp");
+    background-position: center;
+    background-size: cover;
+  }
+
+  #home.approved-home .hero-copy {
+    align-items: flex-start;
+    width: 100%;
+    max-width: 100%;
+    padding: clamp(3rem,12vw,4.5rem) 1.5rem 1.5rem;
+    text-align: left;
+  }
+
+  #home.approved-home h1 {
+    font-size: clamp(2rem,9vw,2.75rem);
+    text-align: left;
+  }
+
+  #home.approved-home p {
+    max-width: 31rem;
+    margin-inline: 0;
+    font-size: var(--font-body-base);
+  }
+
+  #home.approved-home .hero-actions,
+  #home.approved-home .actions,
+  #home.approved-home :is(div, nav):has(> a[href="#self-check"]) {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-inline: 0;
+  }
+
+  #contact .ct2-hero {
+    min-height: clamp(26.25rem, 62.5vw, 31.25rem);
+    height: auto;
+  }
+}
+
+#site-pages > :is(#home, #approach, #meet-micah, #conditions, #self-check, #how-it-works, #insurance, #care-journey, #contact) h1 {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-size: var(--font-h1);
+  font-weight: 700;
+  line-height: var(--line-heading);
+  letter-spacing: -0.035em;
+}
+
+#site-pages > :is(#home, #approach, #meet-micah, #conditions, #self-check, #how-it-works, #insurance, #care-journey, #contact) h1 em {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+#approach .oa-content,
+#meet-micah .mc-hero + .values {
+  margin-top: var(--banner-content-gap);
+}
+
+@media (min-width: 1000px) {
+  #meet-micah .mc-body {
+    margin-top: var(--banner-content-gap);
+  }
+}
+
+#how-it-works .cw-hub-main {
+  padding-top: var(--banner-content-gap);
+}
+
+#contact .ct2-hero {
+  min-height: 0;
+  height: auto;
+  aspect-ratio: var(--banner-ratio);
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+#contact .ct2-hero-content {
+  width: min(1240px, calc(100% - 2.5rem));
+  padding: 1.5rem 0 4rem;
+  margin-inline: auto;
+}
+
+#contact .ct2-kicker {
+  font-size: clamp(0.8125rem, 1vw, 0.9375rem);
+  margin-bottom: 0.5rem;
+}
+
+#contact .ct2-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+}
+
+#contact .ct2-flourish {
+  margin: 0.5rem 0 0.75rem;
+}
+
+#contact .ct2-hero-content > p:last-child {
+  max-width: 42rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.4;
+}
+
+#contact .ct2-body {
+  margin-top: var(--banner-content-gap);
+}
+
+#insurance.page-view,
+#care-journey.page-view {
+  padding: 0 0 3.5rem;
+}
+
+#insurance .page-view__inner,
+#care-journey .page-view__inner {
+  width: 100%;
+  max-width: none;
+}
+
+#insurance .interior-banner,
+#care-journey .interior-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: var(--banner-ratio);
+  margin: 0;
+  padding: 1.5rem clamp(1.25rem, 5vw, 4rem) 4rem;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(110deg, #041b42, #06466f 70%, #07577b);
+  --wave-fill: #f0f9ff;
+}
+
+#insurance .interior-banner .page-view__back,
+#care-journey .interior-banner .page-view__back {
+  align-self: flex-start;
+  margin: 0 0 0.5rem;
+}
+
+#insurance .interior-banner .page-view__eyebrow,
+#care-journey .interior-banner .cw-section-kicker {
+  margin: 0 0 0.5rem;
+  color: #b5ed1b;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+}
+
+#site-pages > :is(#insurance, #care-journey) .interior-banner h1 {
+  margin: 0 0 0.5rem;
+  color: #fff;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 1.08;
+}
+
+#insurance .interior-banner .page-view__lead,
+#care-journey .interior-banner p:not(.page-view__eyebrow) {
+  max-width: 62ch;
+  margin: 0;
+  color: #f1f8ff;
+  font-size: clamp(1rem, 1.35vw, 1.1875rem);
+  line-height: 1.45;
+}
+
+#insurance .page-view__grid {
+  width: min(calc(100% - 2rem), 1160px);
+  margin: var(--banner-content-gap) auto 0;
+}
+
+#care-journey .cw-journey-main {
+  width: min(calc(100% - 2rem), 1160px);
+  margin: var(--banner-content-gap) auto 0;
+  padding: 0 0 3rem;
+}
+
+@media (max-width: 767.98px) {
+  #contact .ct2-hero-content {
+    width: calc(100% - 2.5rem);
+    padding: 1.25rem 0 3.75rem;
+  }
+
+  #contact .ct2-hero h1 {
+    font-size: clamp(1.875rem, 8vw, 2.25rem);
+  }
+}
+
+#meet-micah .mc-hero-copy.visually-hidden {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  transform: none;
+}
+
+html,
+body,
+.site-shell,
+main,
+.frame,
+#site-pages > section[id] {
+  background-color: var(--color-page-bg);
 }

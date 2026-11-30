@@ -6,6 +6,8 @@
 (() => {
   'use strict';
 
+  const parentOrigin = window.location.protocol === 'file:' ? '*' : window.location.origin;
+
   /** @type {readonly ConditionEntry[]} */
   const conditions = [
     ['Depression', 'Mood', 'Low mood, exhaustion, or a loss of interest that changes how life feels.', 'Sleep, appetite and energy changes may accompany depression.', 'Explore medication options, sleep and medical contributors together.', ['Low mood', 'Loss of interest', 'Sleep or appetite changes']],
@@ -252,7 +254,7 @@
       /** @type {ParentHeightMessage} */
       const message = { type: 'height', height: Math.ceil(document.body.getBoundingClientRect().height) };
       // The parent validates this frame's source and message payload.
-      parent.postMessage(message, '*');
+      parent.postMessage(message, parentOrigin);
     } catch (error) {
       reportError('report embedded height', error);
     }

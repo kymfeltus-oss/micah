@@ -78,7 +78,6 @@
     const results = /** @type {HTMLElement} */ (requireElement('results'));
     const warning = /** @type {HTMLElement} */ (requireElement('script-warning'));
     const action = /** @type {HTMLButtonElement} */ (requireElement('generate-notes'));
-    const lastTouchState = { at: 0 };
 
     /** @returns {HTMLButtonElement[]} */
     function chosenPriorities() {
@@ -114,16 +113,8 @@
     }
 
     priorityButtons.forEach((button) => {
-      /** @type {number} */
-      let lastTouchAt = 0;
-      button.addEventListener('touchend', (event) => {
-        if (event.cancelable) event.preventDefault();
-        lastTouchAt = Date.now();
-        togglePriority(button);
-      }, false);
       button.addEventListener('click', (event) => {
         event.preventDefault();
-        if (Date.now() - lastTouchAt < 650) return;
         togglePriority(button);
       }, false);
     });
@@ -223,18 +214,7 @@
       }
     }
 
-    action.addEventListener('touchend', (event) => {
-      if (event.cancelable) event.preventDefault();
-      lastTouchState.at = Date.now();
-      generateNotes(event);
-    }, false);
-    action.addEventListener('click', (event) => {
-      if (Date.now() - lastTouchState.at < 650) {
-        event.preventDefault();
-        return;
-      }
-      generateNotes(event);
-    }, false);
+    action.addEventListener('click', generateNotes, false);
     /** @type {HTMLFormElement} */ (requireElement('intake-form')).addEventListener('submit', generateNotes, false);
     /** @type {HTMLButtonElement} */ (requireElement('edit-answers')).addEventListener('click', () => showView('intake'));
     /** @type {HTMLButtonElement} */ (requireElement('print-notes')).addEventListener('click', () => {

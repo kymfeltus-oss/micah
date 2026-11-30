@@ -5,6 +5,7 @@
   const embedded = window.parent !== window;
   if (embedded) document.documentElement.classList.add('embedded');
   if (!embedded) return;
+  const parentOrigin = window.location.protocol === 'file:' ? '*' : window.location.origin;
 
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
@@ -24,7 +25,7 @@
   function send(message) {
     try {
       // Local file URLs may have an opaque origin; the parent validates source and payload.
-      window.parent.postMessage(message, '*');
+      window.parent.postMessage(message, parentOrigin);
     } catch (error) {
       reportError('message parent document', error);
     }
