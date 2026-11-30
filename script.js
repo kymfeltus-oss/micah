@@ -323,6 +323,18 @@
     if (!frame.hasAttribute('srcdoc') && frame.dataset.src) frame.src = frame.dataset.src;
   }
 
+  // Routes are pages, not in-page anchors. Keep the top visible below the sticky header.
+  let routeScrollFrame = 0;
+  function resetRouteScroll() {
+    window.cancelAnimationFrame(routeScrollFrame);
+    const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    top();
+    routeScrollFrame = window.requestAnimationFrame(() => {
+      top();
+      routeScrollFrame = window.requestAnimationFrame(top);
+    });
+  }
+
   /** @param {NavigationState} state @param {NavigationElements} elements @param {RouteFeatureState} featureState @param {RouteId} routeId @param {boolean} shouldScrollToTop @param {boolean} shouldMoveFocus */
   function transitionRoute(state, elements, featureState, routeId, shouldScrollToTop, shouldMoveFocus) {
     const routeChanged = state.route !== routeId;
@@ -356,7 +368,7 @@
       announceRouteChange(state, routeId);
     }
     if (shouldScrollToTop || routeChanged) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      resetRouteScroll();
     }
     state.locationKey = getLocationKey();
   }
@@ -364,7 +376,10 @@
   /** @param {NavigationState} state @param {NavigationElements} elements @param {RouteFeatureState} featureState @param {boolean} shouldScrollToTop @param {boolean} shouldMoveFocus */
   function synchronizeRoute(state, elements, featureState, shouldScrollToTop, shouldMoveFocus) {
     const currentKey = getLocationKey();
-    if (currentKey === state.locationKey && state.viewController) return;
+    if (currentKey === state.locationKey && state.viewController) {
+      if (shouldScrollToTop) resetRouteScroll();
+      return;
+    }
 
     const hash = window.location.hash;
     let routeId = routeFromHash(hash);
@@ -419,11 +434,12 @@
     const routeLink = target.closest('a[href^="#"]');
     const routeId = routeLink instanceof HTMLAnchorElement ? routeFromHash(routeLink.hash) : null;
     if (routeId && routeLink instanceof HTMLAnchorElement) {
+      event.preventDefault();
       if (state.route === routeId && window.location.hash === routeLink.hash) {
         setMenuOpen(state, elements.menu, elements.toggles, false);
+        resetRouteScroll();
         return;
       }
-      event.preventDefault();
       navigateToRoute(routeId, state, elements, featureState);
       return;
     }
@@ -442,6 +458,11 @@
     const elements = getNavigationElements();
     const featureState = createRouteFeatureState();
     const desktopNavigation = window.matchMedia('(min-width: 1200px)');
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    // Do not let a pending startup reset interrupt deliberate touch or wheel scrolling.
+    const cancelRouteReset = () => window.cancelAnimationFrame(routeScrollFrame);
+    window.addEventListener('touchstart', cancelRouteReset, { passive: true });
+    window.addEventListener('wheel', cancelRouteReset, { passive: true });
 
     const closeMenuOnBreakpointChange = () => {
       setMenuOpen(state, elements.menu, elements.toggles, false);
@@ -489,10 +510,22 @@
         reportError('restore initial route address', error);
       }
       state.locationKey = getLocationKey();
-      window.addEventListener('load', () => {
-        if (window.location.hash === addressHash) window.scrollTo(0, 0);
-      }, { once: true });
     }
+    // Run for both clean URLs and direct hash links, including browser restores.
+    const startupLocation = getLocationKey();
+    let interacted = false;
+    const noteInteraction = () => { interacted = true; };
+    window.addEventListener('touchstart', noteInteraction, { once: true, passive: true });
+    window.addEventListener('wheel', noteInteraction, { once: true, passive: true });
+    const finishStartup = () => {
+      if (!interacted && getLocationKey() === startupLocation) resetRouteScroll();
+    };
+    if (document.readyState === 'complete') finishStartup();
+    else window.addEventListener('load', finishStartup, { once: true });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) resetRouteScroll();
+      else finishStartup();
+    });
   }
 
   /** @param {MessageEvent<unknown>} event */
@@ -813,7 +846,6 @@
       { name: 'embedded page messages', initialize: initializeFrameMessaging },
       { name: 'navigation', initialize: initializeNavigation },
       { name: 'skip link', initialize: initializeSkipLink },
-      { name: 'approach scroll', initialize: initializeApproachScroll },
     ];
     features.forEach(({ name, initialize: initializeFeature, fallback }) => {
       initializeSafely(name, initializeFeature, fallback);
