@@ -252,6 +252,8 @@
     if (!route) return;
 
     document.body.dataset.route = state.route;
+    const footerHomeLink = /** @type {HTMLElement|null} */ (query('#footer-home-link'));
+    if (footerHomeLink) footerHomeLink.hidden = false;
     elements.sections.forEach((section) => {
       section.hidden = section.id !== state.route;
     });

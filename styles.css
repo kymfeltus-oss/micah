@@ -5550,3 +5550,284 @@ main,
 #site-pages > section[id] {
   background-color: var(--color-page-bg);
 }
+/* Meet Micah only: match the shared full-width interior banner dimensions. */
+#meet-micah .mc-hero {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: var(--banner-ratio);
+  margin: 0;
+  padding: 0;
+  background: #061d36;
+  overflow: hidden;
+  line-height: 0;
+}
+#meet-micah .mc-hero-banner-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#meet-micah .mc-hero-banner-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
+}
+@media (max-width: 999.98px) {
+  #meet-micah .mc-hero-banner-picture {
+    inset: 0 0 0 auto;
+    width: 61%;
+  }
+  #meet-micah .mc-hero-banner-img {
+    object-position: center bottom;
+  }
+  #meet-micah .mc-hero-banner-picture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #061d36 0%, rgba(6,29,54,.84) 9%, rgba(6,29,54,0) 34%);
+    pointer-events: none;
+  }
+  #meet-micah .mc-hero-copy.visually-hidden {
+    position: absolute;
+    z-index: 2;
+    top: 13%;
+    left: 5%;
+    width: 46%;
+    height: auto;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+    transform: none;
+    display: flex;
+    gap: clamp(.35rem, 1.4vw, .8rem);
+    line-height: 1.2;
+  }
+  #meet-micah .mc-hero-copy .mc-hero-eyebrow {
+    font-size: clamp(12px, 3.1vw, 26px);
+    color: #79e6c7;
+  }
+  #meet-micah .mc-hero-copy h1 {
+    font-size: clamp(23px, 6.2vw, 58px);
+    line-height: 1.06;
+    margin: 0;
+    color: white;
+  }
+  #meet-micah .mc-hero-copy .mc-hero-role {
+    font-size: clamp(12px, 3.3vw, 30px);
+    line-height: 1.2;
+    margin: 0;
+    color: #c9e8fa;
+  }
+  #meet-micah .mc-hero-copy .mc-hero-tagline {
+    font-size: clamp(12px, 3.15vw, 28px);
+    line-height: 1.25;
+    margin: 0;
+    color: #79e6c7;
+  }
+}
+
+/* Professional global footer — scoped to this component only. */
+.footer.professional-footer {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-image: none;
+  background: #0b2343;
+  color: #d5e3ef;
+  font-size: 14px;
+  line-height: 1.65;
+  position: relative;
+}
+.professional-footer::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: var(--brand);
+}
+.professional-footer .pf-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 42px clamp(24px,4vw,64px) 20px;
+}
+.professional-footer .pf-main {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1.45fr) minmax(0,1.05fr);
+  gap: clamp(24px,3vw,52px);
+  padding-bottom: 30px;
+}
+.professional-footer h2 {
+  color: #fff;
+  font: 700 14px/1.4 var(--font-heading);
+  margin: 0 0 12px;
+  letter-spacing: .015em;
+}
+.professional-footer p { margin: 0; max-width: none; }
+.professional-footer a { text-decoration: none; }
+.professional-footer .pf-brand-name {
+  display: inline-block;
+  color: #fff;
+  font: 800 24px/1.25 var(--font-heading);
+  letter-spacing: -.035em;
+  margin-bottom: 10px;
+}
+.professional-footer .pf-brand-name span { color: #a4e5cf; }
+.professional-footer .pf-tagline { color: #fff; font-weight: 600; margin-bottom: 8px; }
+.professional-footer .pf-brand > p:last-child { max-width: 34ch; color: #b8cadb; }
+.footer.professional-footer .footer-links {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: start;
+  justify-content: normal;
+  gap: 16px 24px;
+  margin: 0;
+}
+.professional-footer .pf-link-group { display: flex; flex-direction: column; align-items: flex-start; }
+.footer.professional-footer .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 2px 0;
+  color: #c6d8e8;
+  background: none;
+  font: 500 14px/1.5 var(--font-body);
+  border-radius: 2px;
+}
+.footer.professional-footer .footer-links a:hover,
+.footer.professional-footer .footer-links a:focus-visible,
+.professional-footer a:hover { color: #a4e5cf; background: transparent; text-decoration: underline; text-underline-offset: 4px; }
+.professional-footer .footer-links a[aria-current] { color: #a4e5cf; }
+.professional-footer .pf-contact-link {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: #e1edf6;
+  padding: 4px 0;
+  min-height: 34px;
+}
+.professional-footer .pf-contact-link span { overflow-wrap: anywhere; }
+.professional-footer .pf-contact-link svg,
+.professional-footer .pf-safety > svg {
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  fill: none;
+  stroke: #a4e5cf;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.professional-footer .pf-coverage { font-size: 13px; color: #b8cadb; margin-top: 10px; }
+.professional-footer .pf-safety {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 17px;
+  border: 1px solid #ffffff20;
+  border-radius: 8px;
+  background: #ffffff08;
+  color: #c8d9e7;
+  font-size: 13px;
+}
+.professional-footer .pf-safety strong { color: #fff; margin-right: 5px; }
+.professional-footer .pf-safety a { color: #b7eedc; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.professional-footer .pf-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #aebfd1;
+}
+@media (max-width: 999.98px) {
+  .professional-footer .pf-main { grid-template-columns: 1fr 1fr; }
+  .professional-footer .pf-brand { grid-column: 1 / -1; }
+  .professional-footer .pf-brand > p:last-child { max-width: 55ch; }
+}
+@media (max-width: 639.98px) {
+  .professional-footer .pf-inner { padding: 30px 22px 20px; }
+  .professional-footer .pf-main { grid-template-columns: 1fr; gap: 26px; padding-bottom: 24px; }
+  .professional-footer .pf-brand { grid-column: auto; }
+  .footer.professional-footer .footer-links a { min-height: 44px; }
+  .professional-footer .pf-contact-link { min-height: 44px; align-items: center; }
+  .professional-footer .pf-bottom { flex-direction: column; }
+  .professional-footer .pf-safety { padding: 12px; }
+}
+
+/* Contact only: keep the header wave clear and let hero content determine height. */
+#contact .ct2-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+  height: auto;
+  min-height: max(320px, 22.702vw);
+  aspect-ratio: auto;
+  padding: 48px clamp(24px, 5vw, 72px) 64px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+#contact .ct2-hero-content {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0;
+  min-width: 0;
+}
+#contact .ct2-hero .ct2-kicker {
+  font-size: clamp(12px, 1vw, 16px);
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+#site-pages > #contact .ct2-hero h1 {
+  font-size: clamp(32px, 3.4vw, 58px);
+  line-height: 1.08;
+  margin: 0;
+  max-width: 660px;
+  overflow-wrap: anywhere;
+}
+#contact .ct2-hero .ct2-flourish {
+  width: clamp(100px, 14vw, 200px);
+  height: 5px;
+  margin: 12px 0;
+  border-top-width: 3px;
+}
+#contact .ct2-hero-content > p:last-child {
+  max-width: 36rem;
+  font-size: clamp(15px, 1.2vw, 19px);
+  line-height: 1.45;
+  margin: 0;
+}
+@media (max-width: 999.98px) {
+  #contact .ct2-hero {
+    min-height: max(320px, 100vw);
+    padding: 42px clamp(20px, 6vw, 48px) 54px;
+  }
+  #site-pages > #contact .ct2-hero h1 {
+    font-size: clamp(28px, 7.4vw, 50px);
+  }
+  #contact .ct2-hero-content > p:last-child {
+    max-width: 34ch;
+  }
+}
+
+/* Home only: match the existing Meet Micah / Our Approach / Treatment footer.
+   Preserve all existing interior-route footer and menu rules. */
+body[data-route="home"] .footer .footer-links a.book {
+  display: none;
+}
