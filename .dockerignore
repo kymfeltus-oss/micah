@@ -1,12 +1,3 @@
 .git
 node_modules
 www
-output
-references
-public
-mobile
-contact
-pages
-scripts
-styles
-*.log
