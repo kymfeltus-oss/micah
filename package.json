@@ -1,9 +1,30 @@
 {
   "name": "mr-gen-c-psychiatry",
-  "private": true,
   "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
-    "build": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www');['index.html','styles.css','tokens.css','script.js','manifest.webmanifest','robots.txt','sitemap.xml','icon-192x192.png','icon-512x512.png','apple-touch-icon.png','assets','embeds'].forEach(f=>{if(fs.existsSync(f))fs.cpSync(f,'www/'+f,{recursive:true})})\"",
-    "dev": "python -m http.server 4175"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/ios": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
+    "@tauri-apps/cli": "^2.12.6",
+    "autoprefixer": "^10.4.22",
+    "postcss": "^8.5.6",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^7.2.2",
+    "vite-plugin-image-optimizer": "^2.0.3"
   }
 }
